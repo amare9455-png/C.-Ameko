@@ -1,0 +1,444 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gold Watch Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="watch">
+
+    <!-- Watch crown -->
+    <div class="crown"></div>
+
+    <!-- Watch body -->
+    <div class="watch-face">
+
+        <!-- Watch numbers -->
+        <div class="roman top">XII</div>
+        <div class="roman bottom">VI</div>
+        <div class="roman left">IX</div>
+        <div class="roman right">III</div>
+
+        <!-- Watch screen -->
+        <div class="screen">
+
+            <div class="logo">♛</div>
+
+            <h1>Function Practice System</h1>
+
+            <p class="subtitle">
+                Practice C++ Functions Using JavaScript
+            </p>
+
+            <div class="gold-line"></div>
+
+            <label>Select Operation</label>
+
+            <select id="operation" onchange="changeInputs()">
+                <option value="">Choose operation</option>
+                <option value="add">1. Addition</option>
+                <option value="subtract">2. Subtraction</option>
+                <option value="multiply">3. Multiplication</option>
+                <option value="divide">4. Division</option>
+                <option value="factorial">5. Factorial</option>
+                <option value="count">6. Count Numbers</option>
+                <option value="exit">7. Exit</option>
+            </select>
+
+            <!-- Number inputs -->
+            <div id="inputArea">
+
+                <input
+                    type="number"
+                    id="num1"
+                    placeholder="First number">
+
+                <input
+                    type="number"
+                    id="num2"
+                    placeholder="Second number">
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+
+                <button onclick="calculate()">
+                    ▶ Calculate
+                </button>
+
+                <button class="clear" onclick="clearResult()">
+                    ↻ Clear
+                </button>
+
+            </div>
+
+            <!-- Result display -->
+            <div id="result">
+                <span>◈</span>
+                Result will appear here.
+            </div>
+
+            <div class="footer">
+                LUXURY GOLD EDITION
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<style>
+/* WATCH STRUCTURE */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+}
+
+/* Watch outer body */
+.watch {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    padding: 15px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #f8dc83,
+        #8c6414,
+        #ffdf70,
+        #76500c
+    );
+    box-shadow: 0 0 35px #a77c1c;
+}
+
+/* Gold watch face */
+.watch-face {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 7px double #f5d77b;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #252013,
+        #090806 75%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12%;
+}
+
+/* Screen inside the watch */
+.screen {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 35px;
+    color: #f5d77b;
+}
+
+.screen h1 {
+    font-size: clamp(15px, 3.5vw, 25px);
+}
+
+.subtitle {
+    font-size: clamp(9px, 2vw, 13px);
+}
+
+.roman {
+    position: absolute;
+    color: #f5d77b;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.top {
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bottom {
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.left {
+    left: 3%;
+    top: 50%;
+}
+
+.right {
+    right: 3%;
+    top: 50%;
+}
+
+/* Gold watch crown */
+.crown {
+    position: absolute;
+    right: -13px;
+    top: 42%;
+    width: 25px;
+    height: 65px;
+    background: linear-gradient(
+        90deg,
+        #79530c,
+        #ffdc69,
+        #a77b17
+    );
+    border: 2px solid #f5d77b;
+    border-radius: 8px;
+    z-index: 3;
+}
+
+/* Operation fields */
+.screen select,
+.screen input {
+    background: #090806;
+    color: #f5d77b;
+    border: 1px solid #c9a227;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+/* Input layout */
+#inputArea {
+    display: flex;
+    gap: 7px;
+}
+
+#inputArea input {
+    min-width: 0;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 8px;
+}
+
+.button-group button {
+    flex: 1;
+    font-size: 12px;
+    padding: 10px 4px;
+}
+
+#result {
+    font-size: 12px;
+    padding: 12px 5px;
+    margin-top: 12px;
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+    color: #ffdf70;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    color: #b8942e;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.gold-line {
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f5d77b,
+        transparent
+    );
+    margin: 12px 0;
+}
+
+/* Small phone screens */
+@media (max-width: 400px) {
+    .watch {
+        padding: 9px;
+    }
+
+    .watch-face {
+        padding: 11%;
+    }
+
+    .roman {
+        font-size: 14px;
+    }
+}
+</style><script>
+// Function to change input fields
+function changeInputs() {
+
+    let operation = document.getElementById("operation").value;
+
+    let inputArea = document.getElementById("inputArea");
+
+    if (operation === "count" || operation === "exit" || operation === "") {
+        inputArea.innerHTML = "";
+    }
+
+    else if (operation === "factorial") {
+        inputArea.innerHTML =
+            '<input type="number" id="num1" placeholder="Enter a number">';
+    }
+
+    else {
+        inputArea.innerHTML =
+            '<input type="number" id="num1" placeholder="Enter first number">' +
+            '<input type="number" id="num2" placeholder="Enter second number">';
+    }
+}
+
+
+// Addition function
+function add(a, b) {
+    return a + b;
+}
+
+
+// Subtraction function
+function subtract(a, b) {
+    return a - b;
+}
+
+
+// Multiplication function
+function multiply(a, b) {
+    return a * b;
+}
+
+
+// Division function
+function divide(a, b) {
+    if (b === 0) {
+        return "Cannot divide by zero!";
+    }
+
+    return a / b;
+}
+
+
+// Factorial using recursion
+function factorial(n) {
+
+    if (n <= 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+
+// Count numbers from 1 to 10
+function countNumbers() {
+
+    let numbers = "";
+
+    for (let i = 1; i <= 10; i++) {
+        numbers += i + "  ";
+    }
+
+    return numbers;
+}
+
+
+// Main calculation function
+function calculate() {
+
+    let choice = document.getElementById("operation").value;
+
+    let result = document.getElementById("result");
+
+    let a, b;
+
+    if (choice === "exit") {
+        result.innerHTML = "Goodbye! System closed.";
+        return;
+    }
+
+    if (choice === "count") {
+        result.innerHTML = countNumbers();
+        return;
+    }
+
+    a = Number(document.getElementById("num1").value);
+
+    if (document.getElementById("num1").value === "") {
+        result.innerHTML = "Please enter a number!";
+        return;
+    }
+
+    if (choice === "factorial") {
+
+        if (!Number.isInteger(a) || a < 0 || a > 170) {
+            result.innerHTML = "Enter an integer between 0 and 170.";
+        }
+
+        else {
+            result.innerHTML = "Factorial = " + factorial(a);
+        }
+
+        return;
+    }
+
+    b = Number(document.getElementById("num2").value);
+
+    if (document.getElementById("num2").value === "") {
+        result.innerHTML = "Please enter the second number!";
+        return;
+    }
+
+    switch (choice) {
+
+        case "add":
+            result.innerHTML = "Addition = " + add(a, b);
+            break;
+
+        case "subtract":
+            result.innerHTML = "Subtraction = " + subtract(a, b);
+            break;
+
+        case "multiply":
+            result.innerHTML = "Multiplication = " + multiply(a, b);
+            break;
+
+        case "divide":
+            result.innerHTML = "Division = " + divide(a, b);
+            break;
+
+        default:
+            result.innerHTML = "Please select a valid operation.";
+    }
+}
+
+
+// Clear result
+function clearResult() {
+    document.getElementById("result").innerHTML =
+        "Result will appear here.";
+}
+</script>
